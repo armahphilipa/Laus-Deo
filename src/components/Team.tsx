@@ -172,7 +172,169 @@ export const Team: React.FC = () => {
           </motion.div>
         </div>
 
-     
+     {/* Manager Profile: Ishmael Abakah (The Manager - No Photo, Small Description, Contact Details) */}
+        {manager && (
+          <div className="pt-10 sm:pt-14">
+            <motion.div
+              id="team-member-ishmael-abakah"
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="bg-[#333533] rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden border border-[#333533] transition-all duration-300"
+            >
+              {/* Corner Decorative Accent */}
+              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#FFEE32]/10 to-transparent pointer-events-none rounded-bl-full" />
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                {/* Left Column: Monogram Badge (No Photo) & Role Info */}
+                <div className="lg:col-span-5 flex flex-col items-center sm:items-start text-center sm:text-left">
+                  <div className="flex flex-col sm:flex-row items-center gap-5 mb-5 w-full">
+                    {/* Monogram Executive Avatar - Tailored for No Photo */}
+                    <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#202020] border-2 border-[#FFEE32] shadow-xl flex flex-col items-center justify-center shrink-0">
+                      <span className="font-display font-black text-3xl sm:text-4xl text-[#FFEE32] tracking-wider">
+                        IA
+                      </span>
+                      <span className="text-[10px] font-bold tracking-widest uppercase text-[#FFEE32]/90 mt-0.5">
+                        Manager
+                      </span>
+                      {/* Corner Icon Badge */}
+                      <div className="absolute -bottom-2 -right-2 p-1.5 rounded-lg bg-[#FFEE32] text-[#202020] shadow-md">
+                        <Briefcase className="w-3.5 h-3.5" />
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#202020] border border-[#FFEE32]/40 text-[#FFEE32] mb-2">
+                        <UserCheck className="w-3.5 h-3.5 text-[#FFEE32]" />
+                        <span>Operations & Administration</span>
+                      </div>
+                      <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#FFFFFF] tracking-tight">
+                        {manager.name}
+                      </h3>
+                      <p className="text-sm font-semibold text-[#FFEE32] mt-0.5">
+                        {manager.role}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Small Description */}
+                  <p className="text-xs sm:text-sm text-[#D6D6D6]/80 leading-relaxed max-w-lg mb-6">
+                    {manager.bio}
+                  </p>
+
+                  {/* Quick Direct Actions */}
+                  <div className="flex flex-wrap gap-2.5 w-full sm:w-auto">
+                    {manager.phone && (
+                      <a
+                        href={`tel:${manager.phone.replace(/[^0-9+]/g, '')}`}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFEE32] hover:bg-[#ffe800] text-[#202020] text-xs font-bold shadow-md transition-all duration-200"
+                      >
+                        <Phone className="w-3.5 h-3.5" />
+                        <span>Call Direct</span>
+                      </a>
+                    )}
+                    {manager.email && (
+                      <a
+                        href={`mailto:${manager.email}`}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#202020] hover:bg-[#282828] border border-[#333533] hover:border-[#FFEE32]/50 text-[#FFFFFF] text-xs font-semibold shadow-md transition-all duration-200"
+                      >
+                        <Mail className="w-3.5 h-3.5 text-[#FFEE32]" />
+                        <span>Email Ishmael</span>
+                      </a>
+                    )}
+                    <a
+                      href="https://wa.me/233534463913"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#202020] hover:bg-[#282828] border border-[#333533] hover:border-[#FFEE32]/50 text-[#FFFFFF] text-xs font-semibold shadow-md transition-all duration-200"
+                      title="Direct WhatsApp Message"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5 text-[#FFEE32]" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
+                </div>
+
+                {/* Right Column: Direct Contact Details & Responsibilities */}
+                <div className="lg:col-span-7 space-y-5">
+                  {/* Contact Details Card */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#202020]/90 border border-[#333533] hover:border-[#FFEE32]/40 transition-colors">
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] mb-4 pb-2 border-b border-[#333533]">
+                      <Briefcase className="w-4 h-4 text-[#FFEE32]" />
+                      <span>Direct Contact Details</span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+                      {manager.phone && (
+                        <div className="flex items-start gap-3 p-3 rounded-xl bg-[#262626] border border-[#333533]">
+                          <Phone className="w-4 h-4 text-[#FFEE32] shrink-0 mt-0.5" />
+                          <div>
+                            <span className="text-[11px] font-semibold text-[#D6D6D6]/60 block uppercase tracking-wider">
+                              Phone / WhatsApp
+                            </span>
+                            <a
+                              href={`tel:${manager.phone.replace(/[^0-9+]/g, '')}`}
+                              className="text-[#FFFFFF] font-medium hover:text-[#FFEE32] transition-colors"
+                            >
+                              {manager.phone}
+                            </a>
+                          </div>
+                        </div>
+                      )}
+
+                      {manager.email && (
+                        <div className="flex items-start gap-3 p-3 rounded-xl bg-[#262626] border border-[#333533]">
+                          <Mail className="w-4 h-4 text-[#FFEE32] shrink-0 mt-0.5" />
+                          <div>
+                            <span className="text-[11px] font-semibold text-[#D6D6D6]/60 block uppercase tracking-wider">
+                              Direct Email
+                            </span>
+                            <a
+                              href={`mailto:${manager.email}`}
+                              className="text-[#FFFFFF] font-medium hover:text-[#FFEE32] transition-colors break-all"
+                            >
+                              {manager.email}
+                            </a>
+                          </div>
+                        </div>
+                      )}
+
+                      {manager.location && (
+                        <div className="flex items-start gap-3 p-3 rounded-xl bg-[#262626] border border-[#333533] sm:col-span-2">
+                          <MapPin className="w-4 h-4 text-[#FFEE32] shrink-0 mt-0.5" />
+                          <div>
+                            <span className="text-[11px] font-semibold text-[#D6D6D6]/60 block uppercase tracking-wider">
+                              Operational Station
+                            </span>
+                            <span className="text-[#FFFFFF] font-medium">
+                              {manager.location}
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Core Operational Responsibilities */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#202020]/90 border border-[#333533]">
+                    <span className="text-xs uppercase tracking-wider font-semibold text-[#FFFFFF] block mb-3">
+                      Managerial Responsibilities & Scope
+                    </span>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {manager.specialties?.map((item, idx) => (
+                        <div key={idx} className="flex items-center gap-2 text-xs text-[#D6D6D6]/85">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#FFEE32] shrink-0" />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
 
         {/* Value Callout: Why This Dual Pedigree Matters */}
         <motion.div
