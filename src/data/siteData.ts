@@ -280,6 +280,27 @@ export const teamData: TeamMember[] = [
     quote: 'Our objective is straightforward: take the world-class technical precision and durability standards of the UK industry, and formulate them right here in Ghana to solve the acute challenges of our waterways and construction sector.',
   },
   {
+    id: 'ishmael-abakah',
+    name: 'Ishmael Abakah',
+    role: 'Manager',
+    bio: 'Oversees operational coordination, client relations, administrative workflow, and project delivery schedules across Laus Deo Consult’s marine, waterproofing, and construction accounts in Ghana.',
+    phone: '+233 (0) 53 446 3913',
+    email: 'midastouchcg@gmail.com',
+    location: 'Takoradi & Nationwide Operations, Ghana',
+    isManager: true,
+    specialties: [
+      'Operations & Project Administration',
+      'Client Relations & Account Management',
+      'Field Coordination & Site Logistics',
+      'Contract Compliance & Reporting',
+    ],
+    ghanaExpertise: [
+      'Manages direct day-to-day coordination between technical personnel, suppliers, and institutional clients across Ghana.',
+      'Supervises project timelines, material dispatch from local hubs, and quality assurance records.',
+      'Primary administrative point of contact for new business inquiries, tenders, and operational scheduling.',
+    ],
+  },
+  {
     id: 'kwame-asante',
     name: 'Kwame Asante-Appiah',
     role: 'Head of Marine Operations & Field Engineering',
