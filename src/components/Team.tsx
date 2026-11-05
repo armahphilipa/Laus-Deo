@@ -1,33 +1,23 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'motion/react';
 import { teamData } from '../data/siteData';
-import { TeamMember } from '../types';
 import { 
   Award, 
   MapPin, 
   Globe2, 
   ChevronRight, 
   Quote, 
-  Compass, 
   CheckCircle2, 
-  Sparkles,
-  Layers,
-  Anchor
+  Phone,
+  Mail,
+  Briefcase,
+  UserCheck,
+  MessageSquare
 } from 'lucide-react';
 
 export const Team: React.FC = () => {
-  const [selectedTab, setSelectedTab] = useState<Record<string, 'uk' | 'ghana'>>({
-    'kwame-asante': 'uk',
-    'dr-efua-mensah': 'uk',
-    'nii-armah-tagoe': 'uk',
-  });
-
   const founder = teamData.find((m) => m.isFounder) || teamData[0];
-  const otherMembers = teamData.filter((m) => !m.isFounder);
-
-  const toggleTab = (id: string, tab: 'uk' | 'ghana') => {
-    setSelectedTab((prev) => ({ ...prev, [id]: tab }));
-  };
+  const manager = teamData.find((m) => m.id === 'ishmael-abakah' || m.isManager) || teamData[1];
 
   return (
     <section id="team" className="py-24 sm:py-32 bg-[#202020] text-[#D6D6D6] relative overflow-hidden">
@@ -60,7 +50,7 @@ export const Team: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Featured Founder Profile: Kennedy Boakye */}
+        {/* Featured Founder Profile: Kenneth Duodu */}
         <div className="pt-12 sm:pt-16">
           <motion.div
             id={`team-member-${founder.id}`}
@@ -83,7 +73,6 @@ export const Team: React.FC = () => {
                     className="w-full h-full object-cover object-top filter contrast-105 group-hover:scale-105 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                     onError={(e) => {
-                      // Fallback to secondary public path if needed
                       const target = e.currentTarget;
                       if (!target.src.includes('kennedy_boakye')) {
                         target.src = '/images/kennedy-boakye.jpg';
@@ -120,12 +109,12 @@ export const Team: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                   {/* UK Experience Box */}
                   <div className="p-5 sm:p-6 rounded-2xl bg-[#202020]/90 border border-[#333533] hover:border-[#FFEE32]/40 transition-colors">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FFEE32] mb-3 pb-2 border-b border-[#333533]">
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] mb-3 pb-2 border-b border-[#333533]">
                       <Globe2 className="w-4 h-4 text-[#FFEE32]" />
                       <span>UK Industry Experience</span>
                     </div>
                     <ul className="space-y-3">
-                      {founder.ukExperience.map((exp, idx) => (
+                      {founder.ukExperience?.map((exp, idx) => (
                         <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-[#D6D6D6]/85 leading-relaxed">
                           <CheckCircle2 className="w-4 h-4 text-[#FFEE32] shrink-0 mt-0.5" />
                           <span>{exp}</span>
@@ -136,12 +125,12 @@ export const Team: React.FC = () => {
 
                   {/* Ghana Expertise Box */}
                   <div className="p-5 sm:p-6 rounded-2xl bg-[#202020]/90 border border-[#333533] hover:border-[#FFEE32]/40 transition-colors">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FFEE32] mb-3 pb-2 border-b border-[#333533]">
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] mb-3 pb-2 border-b border-[#333533]">
                       <MapPin className="w-4 h-4 text-[#FFEE32]" />
                       <span>Local Ghanaian Expertise</span>
                     </div>
                     <ul className="space-y-3">
-                      {founder.ghanaExpertise.map((exp, idx) => (
+                      {founder.ghanaExpertise?.map((exp, idx) => (
                         <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-[#D6D6D6]/85 leading-relaxed">
                           <CheckCircle2 className="w-4 h-4 text-[#FFEE32] shrink-0 mt-0.5" />
                           <span>{exp}</span>
@@ -153,11 +142,11 @@ export const Team: React.FC = () => {
 
                 {/* Specialties Badges */}
                 <div className="pt-2">
-                  <span className="text-xs uppercase tracking-wider font-semibold text-[#D6D6D6]/60 block mb-2.5">
+                  <span className="text-xs uppercase tracking-wider font-semibold text-[#FFFFFF] block mb-2.5">
                     Core Technical Domains
                   </span>
                   <div className="flex flex-wrap gap-2">
-                    {founder.specialties.map((spec, idx) => (
+                    {founder.specialties?.map((spec, idx) => (
                       <span
                         key={idx}
                         className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#202020] border border-[#FFEE32]/30 text-[#FFFFFF]"
@@ -172,7 +161,7 @@ export const Team: React.FC = () => {
           </motion.div>
         </div>
 
-     {/* Manager Profile: Ishmael Abakah (The Manager - No Photo, Small Description, Contact Details) */}
+        {/* Manager Profile: Ishmael Abakah (The Manager - No Photo, Small Description, Contact Details) */}
         {manager && (
           <div className="pt-10 sm:pt-14">
             <motion.div
@@ -324,7 +313,7 @@ export const Team: React.FC = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {manager.specialties?.map((item, idx) => (
                         <div key={idx} className="flex items-center gap-2 text-xs text-[#D6D6D6]/85">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#FFEE32] shrink-0" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#FFEE32] shrink-0 mt-0.5" />
                           <span>{item}</span>
                         </div>
                       ))}
