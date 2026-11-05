@@ -180,7 +180,7 @@ export const Team: React.FC = () => {
                 <div className="lg:col-span-5 flex flex-col items-center sm:items-start text-center sm:text-left">
                   <div className="flex flex-col sm:flex-row items-center gap-5 mb-5 w-full">
                     {/* Monogram Executive Avatar - Tailored for No Photo */}
-                    <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#202020] border-2 border-[#FFEE32] shadow-xl flex flex-col items-center justify-center shrink-0">
+                    <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#202020] border-2 border-[#FFEE32] flex flex-col items-center justify-center shrink-0">
                       <span className="font-display font-black text-3xl sm:text-4xl text-[#FFEE32] tracking-wider">
                         IA
                       </span>
@@ -188,7 +188,7 @@ export const Team: React.FC = () => {
                         Manager
                       </span>
                       {/* Corner Icon Badge */}
-                      <div className="absolute -bottom-2 -right-2 p-1.5 rounded-lg bg-[#FFEE32] text-[#202020] shadow-md">
+                      <div className="absolute -bottom-2 -right-2 p-1.5 rounded-lg bg-[#FFEE32] text-[#202020]">
                         <Briefcase className="w-3.5 h-3.5" />
                       </div>
                     </div>
@@ -217,7 +217,7 @@ export const Team: React.FC = () => {
                     {manager.phone && (
                       <a
                         href={`tel:${manager.phone.replace(/[^0-9+]/g, '')}`}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFEE32] hover:bg-[#ffe800] text-[#202020] text-xs font-bold shadow-md transition-all duration-200"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFEE32] hover:bg-[#ffe800] text-[#202020] text-xs font-bold transition-all duration-200"
                       >
                         <Phone className="w-3.5 h-3.5" />
                         <span>Call Direct</span>
@@ -226,7 +226,7 @@ export const Team: React.FC = () => {
                     {manager.email && (
                       <a
                         href={`mailto:${manager.email}`}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#202020] hover:bg-[#282828] border border-[#333533] hover:border-[#FFEE32]/50 text-[#FFFFFF] text-xs font-semibold shadow-md transition-all duration-200"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#202020] hover:bg-[#282828] border border-[#333533] hover:border-[#FFEE32]/50 text-[#FFFFFF] text-xs font-semibold transition-all duration-200"
                       >
                         <Mail className="w-3.5 h-3.5 text-[#FFEE32]" />
                         <span>Email Ishmael</span>
@@ -236,7 +236,7 @@ export const Team: React.FC = () => {
                       href="https://wa.me/233534463913"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#202020] hover:bg-[#282828] border border-[#333533] hover:border-[#FFEE32]/50 text-[#FFFFFF] text-xs font-semibold shadow-md transition-all duration-200"
+                      className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#202020] hover:bg-[#282828] border border-[#333533] hover:border-[#FFEE32]/50 text-[#FFFFFF] text-xs font-semibold transition-all duration-200"
                       title="Direct WhatsApp Message"
                     >
                       <MessageSquare className="w-3.5 h-3.5 text-[#FFEE32]" />
@@ -331,7 +331,7 @@ export const Team: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-14 sm:mt-16 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#333533] to-[#202020] border border-[#333533] flex flex-col md:flex-row items-center justify-between gap-6"
+          className="mt-14 sm:mt-16 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#EFEFEF] to-[#202020] border border-[#333533] flex flex-col md:flex-row items-center justify-between gap-6"
         >
           <div className="space-y-1 text-center md:text-left">
             <h4 className="font-display font-bold text-lg sm:text-xl text-[#FFFFFF] flex items-center justify-center md:justify-start gap-2">
