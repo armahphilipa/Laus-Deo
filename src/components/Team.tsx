@@ -332,9 +332,9 @@ export const Team: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-14 sm:mt-16 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#EFEFEF] to-[#FFFFFF] border border-[#333533] flex flex-col md:flex-row items-center justify-between gap-6"
+          className="mt-14 sm:mt-16 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#202020] to-[#333533] border border-[#333533] flex flex-col md:flex-row items-center justify-between gap-6"
         >
-          <div className="space-y-1 text-center md:text-left bg-[#EFEFEF]">
+          <div className="space-y-1 text-center md:text-left">
             <h4 className="font-display font-bold text-lg sm:text-xl text-[#FFFFFF] flex items-center justify-center md:justify-start gap-2">
               <Award className="w-5 h-5 text-[#FFEE32]" />
               <span>Engineered for Reliability. Built for West Africa.</span>
