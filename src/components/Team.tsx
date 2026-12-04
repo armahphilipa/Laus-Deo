@@ -181,8 +181,8 @@ export const Team: React.FC = () => {
                   <div className="flex flex-col sm:flex-row items-center gap-5 mb-5 w-full">
                     <div className="relative w-56 h-56 sm:w-64 sm:h-64 rounded-3xl overflow-hidden shadow-l bg-[#202020] mb-6">
                   <img
-                    src={founder.image}
-                    alt={founder.name}
+                    src={manager.image}
+                    alt={manager.name}
                     className="w-full h-full object-cover object-top filter contrast-105 group-hover:scale-105 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                     onError={(e) => {
