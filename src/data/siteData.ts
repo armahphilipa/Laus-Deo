@@ -282,6 +282,7 @@ export const teamData: TeamMember[] = [
   {
     id: 'ishmael-abakah',
     name: 'Ishmael Abakah',
+    image: '/images/ishmael_abakah.jpg',
     role: 'Manager',
     bio: 'Oversees operational coordination, client relations, administrative workflow, and project delivery schedules across Laus Deo Consult’s marine, waterproofing, and construction accounts in Ghana.',
     phone: '+233 (0) 53 446 3913',
