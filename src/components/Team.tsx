@@ -179,19 +179,20 @@ export const Team: React.FC = () => {
                 {/* Left Column: Monogram Badge (No Photo) & Role Info */}
                 <div className="lg:col-span-5 flex flex-col items-center sm:items-start text-center sm:text-left">
                   <div className="flex flex-col sm:flex-row items-center gap-5 mb-5 w-full">
-                    {/* Monogram Executive Avatar - Tailored for No Photo */}
-                    <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#202020] border-2 border-[#FFEE32] flex flex-col items-center justify-center shrink-0">
-                      <span className="font-display font-black text-3xl sm:text-4xl text-[#FFEE32] tracking-wider">
-                        IA
-                      </span>
-                      <span className="text-[10px] font-bold tracking-widest uppercase text-[#FFEE32]/90 mt-0.5">
-                        Manager
-                      </span>
-                      {/* Corner Icon Badge */}
-                      <div className="absolute -bottom-2 -right-2 p-1.5 rounded-lg bg-[#FFEE32] text-[#202020]">
-                        <Briefcase className="w-3.5 h-3.5" />
-                      </div>
-                    </div>
+                    <div className="relative w-56 h-56 sm:w-64 sm:h-64 rounded-3xl overflow-hidden shadow-l bg-[#202020] mb-6">
+                  <img
+                    src={founder.image}
+                    alt={founder.name}
+                    className="w-full h-full object-cover object-top filter contrast-105 group-hover:scale-105 transition-transform duration-500"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (!target.src.includes('kennedy_boakye')) {
+                        target.src = '/images/kennedy-boakye.jpg';
+                      }
+                    }}
+                  />
+                </div>
 
                     <div>
                       <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#202020] border border-[#FFEE32]/40 text-[#FFEE32] mb-2">
