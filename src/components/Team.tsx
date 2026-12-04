@@ -187,8 +187,8 @@ export const Team: React.FC = () => {
                     referrerPolicy="no-referrer"
                     onError={(e) => {
                       const target = e.currentTarget;
-                      if (!target.src.includes('kennedy_boakye')) {
-                        target.src = '/images/kennedy-boakye.jpg';
+                      if (!target.src.includes('ishamel_abakah')) {
+                        target.src = '/images/ishamel_abakah.jpg';
                       }
                     }}
                   />
